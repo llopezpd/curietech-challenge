@@ -1,0 +1,18 @@
+<o:Orders xmlns:o="http://example.com/order" xmlns:c="http://example.com/common">
+  <o:Order id="SO-1001" currency="EUR">
+    <o:Customer>
+      <c:name>Jane Doe</c:name>
+      <c:email>jane.doe@example.com</c:email>
+      <c:address country="DE">
+        <c:line1>Friedrichstr. 10</c:line1>
+        <c:postalCode>10117</c:postalCode>
+      </c:address>
+    </o:Customer>
+    <o:Lines>
+      <o:Line sku="SKU-001" qty="3" unitPrice="19.99" taxCode="VAT19"/>
+      <o:Line sku="BUNDLE-010" qty="2" unitPrice="39.99" taxCode="VAT19"/>
+      <o:Line sku="SKU-001" qty="1" unitPrice="19.99" taxCode="VAT19"/>
+    </o:Lines>
+    <o:RequestedShipDate>2025-08-20T12:00:00+02:00</o:RequestedShipDate>
+  </o:Order>
+</o:Orders>

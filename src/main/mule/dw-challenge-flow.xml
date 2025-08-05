@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+      xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+  <flow name="dw-challenge-flow">
+    <!-- Load inputs from classpath for local execution -->
+    <set-payload doc:name="Load Orders XML" value='#[readUrl("classpath://data/orders.xml","application/xml")]'/>
+    <set-variable doc:name="FX JSON" name="fxJson" value='#[readUrl("classpath://data/fx.json","application/json")]'/>
+    <set-variable doc:name="BOM CSV" name="bomCsv" value='#[readUrl("classpath://data/bom.csv","application/csv")]'/>
+    <set-variable doc:name="Inventory CSV" name="inventoryCsv" value='#[readUrl("classpath://data/inventory.csv","application/csv")]'/>
+    <ee:transform doc:name="Fulfillment Plan (DW)">
+      <ee:message>
+        <ee:set-payload resource="dw/fulfillment-plan.dwl"/>
+      </ee:message>
+    </ee:transform>
+  </flow>
+</mule>
